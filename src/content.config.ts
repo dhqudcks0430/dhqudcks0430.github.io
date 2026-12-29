@@ -13,7 +13,7 @@ const common = {
   description: text(),
   updated: blank(z.coerce.date()),
   draft: z.boolean().default(false),
-  /** 글 목록 여백에 빨간 글씨로 붙는 한 줄. 나중에 다시 읽고 든 생각을 적는다. */
+  /** 글 목록에서 설명 아래에 색 글씨로 붙는 한 줄. 나중에 다시 읽고 든 생각을 적는다. */
   note: text()
 };
 

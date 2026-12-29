@@ -1,12 +1,12 @@
 ---
 import Base from '@/layouts/Base.astro';
-import PostList from '@/components/PostList.astro';
-import { getAll } from '@/lib/posts';
+import PostArticle from '@/components/PostArticle.astro';
+import { getAll, hrefOf } from '@/lib/posts';
 
-const posts = await getAll();
+// 첫 화면에는 가장 최근 글을 그대로 펼쳐 둔다.
+const [latest] = await getAll();
 ---
 
-<Base>
-  <h1 class="lead">해킹 문제를 풀고 OpenCheck를 만들면서, 막힌 곳과 생각이 바뀐 이유까지 적어 둡니다.</h1>
-  <PostList posts={posts} showSection />
+<Base current={latest && hrefOf(latest)}>
+  {latest ? <PostArticle post={latest} /> : <p class="intro">아직 올린 글이 없습니다.</p>}
 </Base>

@@ -1,5 +1,5 @@
 export const SITE = {
-  title: '오병찬 성장 일지',
+  title: '오병찬',
   author: '오병찬',
   description: '시스템 해킹과 웹 해킹 문제 풀이, OpenCheck 개발 과정, 해커톤과 공개 소프트웨어 활동을 기록합니다.',
   email: 'ddonggojin.gg@gmail.com',

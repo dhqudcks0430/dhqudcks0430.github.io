@@ -1,24 +1,21 @@
 ---
-import '@fontsource/ibm-plex-sans-kr/400.css';
-import '@fontsource/ibm-plex-sans-kr/700.css';
-import '@fontsource/ibm-plex-mono/400.css';
+import 'pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css';
+import '@fontsource/jetbrains-mono/latin-400.css';
 import '@/styles/global.css';
-import { SECTIONS, SITE } from '@/lib/site';
+import Sidebar from '@/components/Sidebar.astro';
+import { SITE } from '@/lib/site';
 
 interface Props {
   title?: string;
   description?: string | undefined;
   published?: Date;
+  /** 목차에서 표시할 주소. 없으면 지금 주소를 쓴다. */
+  current?: string | undefined;
 }
 
-const { title, description = SITE.description, published } = Astro.props;
+const { title, description = SITE.description, published, current = Astro.url.pathname } = Astro.props;
 const pageTitle = title ? `${title} | ${SITE.title}` : SITE.title;
 const url = new URL(Astro.url.pathname, Astro.site).toString();
-const here = Astro.url.pathname;
-const nav = [
-  ...Object.entries(SECTIONS).map(([key, { label }]) => ({ label, href: `/${key}/` })),
-  { label: '소개', href: '/about/' }
-];
 ---
 
 <!doctype html>
@@ -41,18 +38,19 @@ const nav = [
   <body>
     <a class="skip" href="#content">본문으로 건너뛰기</a>
     <header class="top">
-      <a class="top__name" href="/">{SITE.title}</a>
-      <nav aria-label="주요 메뉴">
-        {nav.map((item) => (
-          <a href={item.href} aria-current={here.startsWith(item.href) ? 'page' : undefined}>{item.label}</a>
-        ))}
-      </nav>
+      <div class="top__in">
+        <a class="top__name" href="/">{SITE.title}</a>
+        <a href={SITE.github}>GitHub</a>
+        <a href="/about/" aria-current={current === '/about/' ? 'page' : undefined}>소개</a>
+        <a href="/rss.xml">RSS</a>
+      </div>
     </header>
-    <main id="content"><slot /></main>
-    <footer class="bottom">
-      <a href={SITE.github}>GitHub</a>
-      <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
-      <a href="/rss.xml">RSS</a>
-    </footer>
+    <div class="wrap">
+      <Sidebar current={current} />
+      <div class="page">
+        <main id="content"><slot /></main>
+        <footer class="bottom"><a href={`mailto:${SITE.email}`}>{SITE.email}</a></footer>
+      </div>
+    </div>
   </body>
 </html>

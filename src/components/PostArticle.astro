@@ -1,0 +1,70 @@
+---
+import { render } from 'astro:content';
+import Note from '@/components/Note.astro';
+import { fullDate, isoDate, type Post } from '@/lib/posts';
+import { FIELDS, SECTIONS } from '@/lib/site';
+
+interface Props {
+  post: Post;
+}
+
+const { post } = Astro.props;
+const { data } = post;
+const { Content, headings } = await render(post);
+const toc = headings.filter((heading) => heading.depth === 2);
+
+const facts: { label: string; value: string; href?: string | undefined }[] = [];
+if (post.collection === 'writeup') {
+  facts.push({ label: '분야', value: FIELDS[post.data.field] });
+  if (post.data.platform) facts.push({ label: '출처', value: post.data.platform, href: post.data.url });
+}
+if (post.collection === 'activity') {
+  facts.push({ label: '행사', value: post.data.event, href: post.data.url });
+  if (post.data.period) facts.push({ label: '기간', value: post.data.period });
+  if (post.data.role) facts.push({ label: '역할', value: post.data.role });
+  if (post.data.result) facts.push({ label: '결과', value: post.data.result });
+}
+---
+
+<article class="post">
+  <header class="post__head">
+    <h1>{data.title}</h1>
+    <p class="post__meta">
+      <a href={`/${post.collection}/`}>{SECTIONS[post.collection].label}</a>
+      <time datetime={isoDate(data.date)}>{fullDate(data.date)}</time>
+      {data.updated && data.updated > data.date && <span>{fullDate(data.updated)}에 고침</span>}
+      {data.draft && <span class="draft">초안</span>}
+    </p>
+    {facts.length > 0 && (
+      <dl class="facts">
+        {facts.map((fact) => (
+          <div><dt>{fact.label}</dt><dd>{fact.href ? <a href={fact.href}>{fact.value}</a> : fact.value}</dd></div>
+        ))}
+      </dl>
+    )}
+    {toc.length > 3 && (
+      <details class="toc">
+        <summary>이 글의 차례</summary>
+        <ol>{toc.map((heading) => <li><a href={`#${heading.slug}`}>{heading.text}</a></li>)}</ol>
+      </details>
+    )}
+  </header>
+  <div class="prose"><Content components={{ Note }} /></div>
+</article>
+
+<script>
+  document.querySelectorAll<HTMLPreElement>('.prose pre').forEach((pre) => {
+    const wrap = document.createElement('div');
+    wrap.className = 'code';
+    pre.replaceWith(wrap);
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = '복사';
+    button.addEventListener('click', async () => {
+      await navigator.clipboard.writeText(pre.innerText);
+      button.textContent = '복사됨';
+      setTimeout(() => (button.textContent = '복사'), 1500);
+    });
+    wrap.append(pre, button);
+  });
+</script>
