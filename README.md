@@ -1,80 +1,34 @@
-# dhqudcks0430 Notes
+# 오병찬 성장 일지
 
-Static Astro portfolio/blog for cybersecurity learning, system-hacking writeups, and pwnable practice.
+Astro로 만든 개인 블로그. `master`에 push하면 GitHub Actions가 빌드해서 GitHub Pages에 올린다.
 
-## Stack
-
-- Astro 5
-- MDX content collections
-- GitHub Pages deployment via GitHub Actions
-- Static taxonomy/archive generation
-
-## Local development
+## 글 쓰기
 
 ```bash
 npm install
+npm run new -- writeup dreamhack-cookie "Dreamhack cookie 풀이"
 npm run dev
 ```
 
-Quality checks:
+첫 번째 값은 `writeup`(문제 풀이), `opencheck`, `activity`(활동) 중 하나이고, 두 번째 값이 주소가 된다.
+글은 `src/content/<종류>/<주소>.mdx`에 만들어진다. 필수 항목은 `title`과 `date`이고, 문제 풀이는 `field`, 활동은 `event`가 더 필요하다. 나머지는 비워 둬도 된다.
 
-```bash
-npm run check
-npm run build
-```
+`draft: true`인 글은 `npm run dev`에서만 보인다. 다 쓰면 그 줄을 지운다.
+**이 레포는 공개라서 초안도 push하면 GitHub에서 보인다.** 아직 공개하면 안 되는 내용은 커밋하지 않는다.
 
-## Writeup workflow
+## 고민한 흔적 남기기
 
-Create a new draft writeup from the template:
+- 틀린 가설: `~~이렇게 줄을 긋는다~~`
+- 나중에 든 생각: 해당 문단 바로 앞에 `<Note date="2027-01-10">지금 보면 이 가정부터 틀렸다.</Note>`
+- 글 목록 옆에 붙일 한 줄: 글 머리에 `note: 한 줄`
 
-```bash
-npm run new:writeup -- --title "unlink practice" --platform pwnable-kr --topic pwn --difficulty hard
-```
+## 주의
 
-This creates a draft MDX file under:
+MDX는 본문의 `{`와 `<`를 코드로 읽는다. `DH{...}` 같은 문자열은 백틱으로 감싼다.
 
-- `src/content/writeups/dreamhack/`
-- or `src/content/writeups/pwnable-kr/`
+## 폴더
 
-Then:
-
-1. Fill the frontmatter with real tags, techniques, tools, and SEO text.
-2. Replace template prose with your actual notes.
-3. Keep `draft: true` until the post is ready to publish.
-4. Switch `status` to `solved` or `reviewed` when the writeup is complete.
-
-Template source:
-
-- `templates/writeup-template.mdx`
-
-## Content structure
-
-- `src/content/pages/` → static top-level pages
-- `src/content/writeups/dreamhack/` → DreamHack System Hacking posts
-- `src/content/writeups/pwnable-kr/` → pwnable.kr posts
-- `src/content/config.ts` → content collection schema
-
-## GitHub Pages deployment
-
-The workflow is already defined in:
-
-- `.github/workflows/deploy.yml`
-
-To deploy successfully on GitHub:
-
-1. Push this repo to GitHub.
-2. In **Settings → Pages**, set **Source** to **GitHub Actions**.
-3. Keep the default branch aligned with the workflow trigger (`master` or `main`).
-4. The Astro config automatically computes `site` and `base` from `GITHUB_REPOSITORY` for project pages.
-
-### Deployment notes
-
-- User Pages repo (`username.github.io`) → base path resolves to `/`
-- Project Pages repo (`repo-name`) → base path resolves to `/<repo-name>`
-- `public/.nojekyll` is included for GitHub Pages compatibility
-
-## Next recommended content work
-
-- Replace the remaining sample-like DreamHack posts with your real writeups
-- Add screenshots, debugger notes, or exploit snippets where useful
-- Publish the current draft only after the solve path is stable and reproducible
+- `src/content/` 글
+- `templates/` 글 종류별 틀
+- `src/styles/global.css` 디자인 전체
+- `archive/old-writeups/` 예전 영문 풀이. 사이트에는 나오지 않는다.

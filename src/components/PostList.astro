@@ -1,0 +1,39 @@
+---
+import { hrefOf, isoDate, monthDay, yearOf, type Post } from '@/lib/posts';
+import { SECTIONS } from '@/lib/site';
+
+interface Props {
+  posts: Post[];
+  showSection?: boolean;
+  /** 연도 제목 없이 한 덩어리로 보여 준다. */
+  flat?: boolean;
+}
+
+const { posts, showSection = false, flat = false } = Astro.props;
+const groups = flat
+  ? [{ year: undefined, posts }]
+  : [...new Set(posts.map((post) => yearOf(post.data.date)))].map((year) => ({
+      year,
+      posts: posts.filter((post) => yearOf(post.data.date) === year)
+    }));
+---
+
+{groups.map((group) => (
+  <section class="year">
+    {group.year && <h2 class="year__label">{group.year}</h2>}
+    <ul class="post-list">
+      {group.posts.map((post) => (
+        <li class="post-row">
+          <time datetime={isoDate(post.data.date)}>{flat ? isoDate(post.data.date) : monthDay(post.data.date)}</time>
+          <div class="post-row__main">
+            <a class="post-row__title" href={hrefOf(post)}>{post.data.title}</a>
+            {post.data.draft && <span class="draft">초안</span>}
+            {post.data.description && <p>{post.data.description}</p>}
+            {showSection && <p class="post-row__section">{SECTIONS[post.collection].label}</p>}
+          </div>
+          {post.data.note && <p class="post-row__note">{post.data.note}</p>}
+        </li>
+      ))}
+    </ul>
+  </section>
+))}

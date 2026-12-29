@@ -1,0 +1,13 @@
+---
+// 여백 메모. 메모가 가리키는 문단 바로 앞에 둔다.
+//   <Note date="2027-01-10">지금 보면 이 가정부터 틀렸다.</Note>
+interface Props {
+  date?: string;
+}
+const { date } = Astro.props;
+---
+
+<aside class="note">
+  {date && <time datetime={date}>{date.replaceAll('-', '. ')}. 덧붙임</time>}
+  <slot />
+</aside>

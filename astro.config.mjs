@@ -18,13 +18,23 @@ const site =
 
 export default defineConfig({
   output: 'static',
+  devToolbar: { enabled: false },
   site,
   base,
+  // 예전 주소로 들어온 사람을 새 목록으로 보낸다.
+  redirects: {
+    '/archive': '/',
+    '/categories': '/',
+    '/tags': '/',
+    '/contact': '/about/',
+    '/dreamhack/system-hacking': '/writeup/',
+    '/pwnable-kr': '/writeup/'
+  },
   integrations: [mdx(), sitemap()],
   markdown: {
     syntaxHighlight: 'shiki',
     shikiConfig: {
-      theme: 'github-dark'
+      themes: { light: 'github-light', dark: 'github-dark' }
     },
     remarkPlugins: [remarkGfm],
     rehypePlugins: [rehypeSlug, [rehypeAutolinkHeadings, { behavior: 'wrap' }]]

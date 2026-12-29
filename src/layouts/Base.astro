@@ -1,0 +1,58 @@
+---
+import '@fontsource/ibm-plex-sans-kr/400.css';
+import '@fontsource/ibm-plex-sans-kr/700.css';
+import '@fontsource/ibm-plex-mono/400.css';
+import '@/styles/global.css';
+import { SECTIONS, SITE } from '@/lib/site';
+
+interface Props {
+  title?: string;
+  description?: string | undefined;
+  published?: Date;
+}
+
+const { title, description = SITE.description, published } = Astro.props;
+const pageTitle = title ? `${title} | ${SITE.title}` : SITE.title;
+const url = new URL(Astro.url.pathname, Astro.site).toString();
+const here = Astro.url.pathname;
+const nav = [
+  ...Object.entries(SECTIONS).map(([key, { label }]) => ({ label, href: `/${key}/` })),
+  { label: '소개', href: '/about/' }
+];
+---
+
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={url} />
+    <link rel="icon" href="/favicon.svg" />
+    <link rel="alternate" type="application/rss+xml" title={SITE.title} href="/rss.xml" />
+    <meta property="og:type" content={published ? 'article' : 'website'} />
+    <meta property="og:site_name" content={SITE.title} />
+    <meta property="og:title" content={title ?? SITE.title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={url} />
+    {published && <meta property="article:published_time" content={published.toISOString()} />}
+  </head>
+  <body>
+    <a class="skip" href="#content">본문으로 건너뛰기</a>
+    <header class="top">
+      <a class="top__name" href="/">{SITE.title}</a>
+      <nav aria-label="주요 메뉴">
+        {nav.map((item) => (
+          <a href={item.href} aria-current={here.startsWith(item.href) ? 'page' : undefined}>{item.label}</a>
+        ))}
+      </nav>
+    </header>
+    <main id="content"><slot /></main>
+    <footer class="bottom">
+      <a href={SITE.github}>GitHub</a>
+      <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+      <a href="/rss.xml">RSS</a>
+    </footer>
+  </body>
+</html>
