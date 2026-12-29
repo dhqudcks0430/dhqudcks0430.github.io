@@ -27,8 +27,12 @@ export default defineConfig({
     '/categories': '/',
     '/tags': '/',
     '/contact': '/about/',
-    '/dreamhack/system-hacking': '/writeup/',
-    '/pwnable-kr': '/writeup/'
+    '/dreamhack/system-hacking': '/system/',
+    '/pwnable-kr': '/system/',
+    '/writeup': '/system/',
+    '/activity': '/project/',
+    '/opencheck': '/project/',
+    '/opencheck/opencheck-dev-log': '/project/opencheck-dev-log/'
   },
   integrations: [mdx(), sitemap()],
   markdown: {

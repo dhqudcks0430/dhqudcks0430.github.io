@@ -19,22 +19,18 @@ const common = {
 
 const from = (folder: string) => glob({ pattern: '**/*.{md,mdx}', base: `./src/content/${folder}` });
 
+const writeup = (folder: string) =>
+  defineCollection({ loader: from(folder), schema: z.object({ ...common, platform: text(), url: link() }) });
+
 export const collections = {
-  writeup: defineCollection({
-    loader: from('writeup'),
+  system: writeup('system'),
+  web: writeup('web'),
+  project: defineCollection({
+    loader: from('project'),
     schema: z.object({
       ...common,
-      field: z.enum(['system', 'web', 'reversing', 'crypto', 'etc']),
-      platform: text(),
-      url: link()
-    })
-  }),
-  opencheck: defineCollection({ loader: from('opencheck'), schema: z.object(common) }),
-  activity: defineCollection({
-    loader: from('activity'),
-    schema: z.object({
-      ...common,
-      event: z.string(),
+      kind: z.enum(['gapyear', 'opensource', 'hackathon']),
+      event: text(),
       period: text(),
       role: text(),
       result: text(),

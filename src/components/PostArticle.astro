@@ -2,7 +2,7 @@
 import { render } from 'astro:content';
 import Note from '@/components/Note.astro';
 import { fullDate, isoDate, type Post } from '@/lib/posts';
-import { FIELDS, SECTIONS } from '@/lib/site';
+import { KINDS, SECTIONS } from '@/lib/site';
 
 interface Props {
   post: Post;
@@ -14,23 +14,26 @@ const { Content, headings } = await render(post);
 const toc = headings.filter((heading) => heading.depth === 2);
 
 const facts: { label: string; value: string; href?: string | undefined }[] = [];
-if (post.collection === 'writeup') {
-  facts.push({ label: '분야', value: FIELDS[post.data.field] });
-  if (post.data.platform) facts.push({ label: '출처', value: post.data.platform, href: post.data.url });
-}
-if (post.collection === 'activity') {
-  facts.push({ label: '행사', value: post.data.event, href: post.data.url });
+if (post.collection === 'project') {
+  if (post.data.event) facts.push({ label: '행사', value: post.data.event, href: post.data.url });
   if (post.data.period) facts.push({ label: '기간', value: post.data.period });
   if (post.data.role) facts.push({ label: '역할', value: post.data.role });
   if (post.data.result) facts.push({ label: '결과', value: post.data.result });
+} else if (post.data.platform) {
+  facts.push({ label: '출처', value: post.data.platform, href: post.data.url });
 }
+
+const section =
+  post.collection === 'project'
+    ? { label: KINDS[post.data.kind], href: `/project/#${post.data.kind}` }
+    : { label: SECTIONS[post.collection].label, href: `/${post.collection}/` };
 ---
 
 <article class="post">
   <header class="post__head">
     <h1>{data.title}</h1>
     <p class="post__meta">
-      <a href={`/${post.collection}/`}>{SECTIONS[post.collection].label}</a>
+      <a href={section.href}>{section.label}</a>
       <time datetime={isoDate(data.date)}>{fullDate(data.date)}</time>
       {data.updated && data.updated > data.date && <span>{fullDate(data.updated)}에 고침</span>}
       {data.draft && <span class="draft">초안</span>}

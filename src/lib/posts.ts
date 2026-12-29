@@ -1,8 +1,8 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
-import { SECTIONS } from '@/lib/site';
+import { KINDS, SECTIONS } from '@/lib/site';
 
 export type Section = keyof typeof SECTIONS;
-export type Post = CollectionEntry<'writeup'> | CollectionEntry<'opencheck'> | CollectionEntry<'activity'>;
+export type Post = CollectionEntry<'system'> | CollectionEntry<'web'> | CollectionEntry<'project'>;
 
 // 초안은 `npm run dev`에서만 보이고 배포에는 빠진다.
 const visible = (post: { data: { draft: boolean } }) => import.meta.env.DEV || !post.data.draft;
@@ -16,6 +16,14 @@ export const getAll = async (): Promise<Post[]> => {
   const lists = await Promise.all((Object.keys(SECTIONS) as Section[]).map(getSection));
   return lists.flat().sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
 };
+
+/** 프로젝트 글을 작은 갈래별로 묶는다. 글이 없는 갈래도 남긴다. */
+export const byKind = (posts: Post[]) =>
+  Object.entries(KINDS).map(([key, label]) => ({
+    key,
+    label,
+    posts: posts.filter((post) => post.collection === 'project' && post.data.kind === key)
+  }));
 
 export const hrefOf = (post: Post) => `/${post.collection}/${post.id}/`;
 

@@ -2,7 +2,7 @@
 import 'pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css';
 import '@fontsource/jetbrains-mono/latin-400.css';
 import '@/styles/global.css';
-import Sidebar from '@/components/Sidebar.astro';
+import Toc from '@/components/Toc.astro';
 import { SITE } from '@/lib/site';
 
 interface Props {
@@ -39,18 +39,19 @@ const url = new URL(Astro.url.pathname, Astro.site).toString();
     <a class="skip" href="#content">본문으로 건너뛰기</a>
     <header class="top">
       <div class="top__in">
+        <button class="top__toc" type="button" popovertarget="toc">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 5h16M2 10h16M2 15h16" /></svg>목차
+        </button>
         <a class="top__name" href="/">{SITE.title}</a>
         <a href={SITE.github}>GitHub</a>
         <a href="/about/" aria-current={current === '/about/' ? 'page' : undefined}>소개</a>
         <a href="/rss.xml">RSS</a>
       </div>
     </header>
-    <div class="wrap">
-      <Sidebar current={current} />
-      <div class="page">
-        <main id="content"><slot /></main>
-        <footer class="bottom"><a href={`mailto:${SITE.email}`}>{SITE.email}</a></footer>
-      </div>
+    <Toc current={current} />
+    <div class="page">
+      <main id="content"><slot /></main>
+      <footer class="bottom"><a href={`mailto:${SITE.email}`}>{SITE.email}</a></footer>
     </div>
   </body>
 </html>

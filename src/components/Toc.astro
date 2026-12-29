@@ -1,0 +1,47 @@
+---
+import TocPosts from '@/components/TocPosts.astro';
+import { byKind, getSection } from '@/lib/posts';
+import { SECTIONS } from '@/lib/site';
+
+interface Props {
+  /** 지금 펼쳐진 글이나 목록의 주소 */
+  current: string;
+}
+
+const { current } = Astro.props;
+const [system, web, project] = await Promise.all([getSection('system'), getSection('web'), getSection('project')]);
+const mark = (href: string) => (href === current ? 'page' : undefined);
+---
+
+{/* 머리띠의 목차 버튼이 연다. 바깥을 누르거나 Esc를 누르면 닫힌다. */}
+<nav class="toc-panel" id="toc" popover aria-label="글 목차">
+  <div class="toc-panel__head">
+    <strong>글 목차</strong>
+    <button type="button" popovertarget="toc" popovertargetaction="hide">닫기</button>
+  </div>
+  {([['system', system], ['web', web]] as const).map(([key, posts]) => (
+    <section>
+      <h2><a href={`/${key}/`} aria-current={mark(`/${key}/`)}>{SECTIONS[key].label}<small>{posts.length}</small></a></h2>
+      <TocPosts posts={posts} current={current} />
+    </section>
+  ))}
+  <section>
+    <h2><a href="/project/" aria-current={mark('/project/')}>{SECTIONS.project.label}<small>{project.length}</small></a></h2>
+    <ul class="tree">
+      {byKind(project).map((kind) => (
+        <li>
+          <a href={`/project/#${kind.key}`}>{kind.label}<small>{kind.posts.length}</small></a>
+          <TocPosts posts={kind.posts} current={current} />
+        </li>
+      ))}
+    </ul>
+  </section>
+</nav>
+
+<script>
+  // 같은 페이지 안으로 가는 링크를 눌러도 목차를 닫는다.
+  const toc = document.getElementById('toc');
+  toc?.addEventListener('click', (event) => {
+    if ((event.target as Element).closest('a')) toc.hidePopover();
+  });
+</script>

@@ -6,16 +6,16 @@ export const SITE = {
   github: 'https://github.com/dhqudcks0430'
 };
 
+// 목차의 큰 갈래. 키가 곧 폴더 이름이자 주소다.
 export const SECTIONS = {
-  writeup: { label: '문제 풀이', intro: '시스템 해킹과 웹 해킹 문제를 풀면서 어디서 막혔고 어떻게 넘어갔는지 적습니다.' },
-  opencheck: { label: 'OpenCheck', intro: '직접 만들고 있는 보안 점검 도구입니다. 처음 글부터 순서대로 놓았습니다.' },
-  activity: { label: '활동', intro: '해커톤과 공개 소프트웨어 프로젝트에 참여한 기록입니다.' }
+  system: { label: '시스템 해킹', intro: '시스템 해킹 문제를 풀면서 어디서 막혔고 어떻게 넘어갔는지 적습니다.' },
+  web: { label: '웹 해킹', intro: '웹 해킹 문제를 풀면서 어디서 막혔고 어떻게 넘어갔는지 적습니다.' },
+  project: { label: '프로젝트', intro: '프로그램과 대회에 참여하며 만든 것을 기록합니다.' }
 } as const;
 
-export const FIELDS = {
-  system: '시스템 해킹',
-  web: '웹 해킹',
-  reversing: '리버싱',
-  crypto: '암호',
-  etc: '기타'
+// 프로젝트 아래의 작은 갈래. 글 머리의 kind에 적는다.
+export const KINDS = {
+  gapyear: '경기도 청년 갭이어',
+  opensource: '공개 소프트웨어 프로젝트',
+  hackathon: '해커톤'
 } as const;

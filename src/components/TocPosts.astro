@@ -1,0 +1,22 @@
+---
+import { hrefOf, type Post } from '@/lib/posts';
+
+interface Props {
+  posts: Post[];
+  current: string;
+}
+
+const { posts, current } = Astro.props;
+---
+
+{posts.length > 0 && (
+  <ul class="tree">
+    {posts.map((post) => (
+      <li>
+        <a href={hrefOf(post)} aria-current={hrefOf(post) === current ? 'page' : undefined}>
+          {post.data.title}{post.data.draft && <span class="draft">초안</span>}
+        </a>
+      </li>
+    ))}
+  </ul>
+)}
